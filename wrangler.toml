@@ -1,8 +1,11 @@
+# Site institucional CHAPA (chapa.delivery) — v2.0, HTML estático
+# Publicado como Worker só de arquivos estáticos (sem código de servidor).
 name = "chapa-delivery"
-compatibility_date = "2025-01-01"
-compatibility_flags = ["nodejs_compat"]
-main = ".open-next/worker.js"
+compatibility_date = "2026-06-01"
 
 [assets]
-directory = ".open-next/assets"
-binding = "ASSETS"
+directory = "./site"
+# /praias serve praias.html; /praias.html redireciona para /praias
+html_handling = "auto-trailing-slash"
+# endereço inexistente mostra site/404.html com status 404
+not_found_handling = "404-page"

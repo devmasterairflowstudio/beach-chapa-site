@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Venda pelo Chapa: receba pedidos pelo celular na praia</title>
+<meta name="description" content="Vende na praia? Com o Chapa, quem está na areia vê seus produtos, pede e paga pelo app. Você só leva. Cadastro pelo celular.">
+<meta name="theme-color" content="#161620">
+<link rel="canonical" href="https://chapa.delivery/vendedores">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:title" content="Venda pelo Chapa: receba pedidos pelo celular na praia">
+<meta property="og:description" content="Vende na praia? Com o Chapa, quem está na areia vê seus produtos, pede e paga pelo app. Você só leva. Cadastro pelo celular.">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,600..900,0..100,0..1&family=Inter:wght@400;500;600;650;700&display=swap" rel="stylesheet">
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-PD7L2W6Z');</script>
+<!-- End Google Tag Manager -->
+<style>:root{
+  --mare:#0e5e78; --mare-fundo:#0a4a60; --brasa:#e15a35; --brasa-escura:#c94a28;
+  --sol:#f2b23c; --areia:#f4ede0; --areia-molhada:#e8dcc4; --espuma:#fbf8f2;
+  --tinta:#161620; --linha:#e2d9c5; --cinza:#5d5d68;
+  --serif:"Fraunces",Georgia,serif; --sans:"Inter",system-ui,-apple-system,sans-serif;
+  --wrap:1200px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:var(--sans);font-size:17px;line-height:1.6;color:var(--tinta);background:var(--espuma);-webkit-font-smoothing:antialiased}
+img,svg{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:3px solid var(--sol);outline-offset:3px;border-radius:6px}
+.wrap{width:100%;max-width:var(--wrap);margin:0 auto;padding:0 28px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* marca */
+.marca{display:inline-flex;align-items:center;gap:9px;color:var(--mare)}
+.marca svg{width:30px;height:30px}
+.marca b{font-family:var(--serif);font-weight:700;font-size:24px;letter-spacing:-.02em;color:var(--tinta);line-height:1}
+.marca b i{font-style:normal;color:var(--brasa)}
+.marca--clara,.marca--clara b{color:var(--espuma)}
+
+/* botões */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font:600 16px/1 var(--sans);padding:17px 26px;border-radius:999px;border:2px solid transparent;cursor:pointer;transition:background .2s,color .2s,border-color .2s,transform .2s;white-space:nowrap}
+.btn:active{transform:scale(.98)}
+.btn--brasa{background:var(--brasa);color:#fff}
+.btn--brasa:hover{background:var(--brasa-escura)}
+.btn--contorno{border-color:currentColor}
+.btn--contorno:hover{background:rgba(255,255,255,.12)}
+.btn--tinta{background:var(--tinta);color:var(--espuma)}
+.btn--tinta:hover{background:#2a2a36}
+.btn--sol{background:var(--sol);color:var(--tinta)}
+.btn--sol:hover{background:#f6c25f}
+.btn--peq{padding:11px 18px;font-size:15px}
+
+/* topo */
+.topo{position:sticky;top:0;z-index:50;background:rgba(251,248,242,.92);backdrop-filter:saturate(1.4) blur(12px);-webkit-backdrop-filter:saturate(1.4) blur(12px);border-bottom:1px solid var(--linha)}
+.topo .wrap{display:flex;align-items:center;justify-content:space-between;height:72px;gap:24px}
+.topo nav{display:flex;gap:30px;font-size:15px;font-weight:500;color:#3a3a46}
+.topo nav a:hover{color:var(--brasa)}
+.topo-acoes{display:flex;align-items:center;gap:18px;font-size:15px;font-weight:600}
+.topo-acoes .link-vend{color:var(--mare)}
+.topo-acoes .link-vend:hover{text-decoration:underline;text-underline-offset:4px}
+
+/* tipografia de seção */
+.titulo{font-family:var(--serif);font-weight:800;letter-spacing:-.025em;line-height:1.02;font-size:clamp(38px,5.2vw,68px);font-variation-settings:"SOFT" 50,"WONK" 0}
+.titulo-m{font-family:var(--serif);font-weight:700;letter-spacing:-.02em;line-height:1.1;font-size:clamp(28px,3.4vw,42px)}
+.lead{font-size:clamp(18px,1.6vw,21px);line-height:1.55;color:#3f3f4b;max-width:34em}
+.secao{padding:clamp(80px,10vw,140px) 0}
+
+/* HERO */
+.hero{background:linear-gradient(180deg,var(--mare-fundo) 0%,var(--mare) 70%);color:var(--espuma);position:relative;overflow:hidden}
+.hero-texto{padding-top:clamp(56px,8vw,104px);padding-bottom:8px;position:relative;z-index:2}
+.hero h1{font-family:var(--serif);font-weight:900;font-size:clamp(52px,9.4vw,136px);line-height:.9;letter-spacing:-.045em;max-width:11ch;font-variation-settings:"SOFT" 100,"WONK" 1}
+.hero h1 span{display:block}
+.hero h1 span+span{color:var(--sol)}
+.hero-sub{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:28px;margin-top:34px}
+.hero-sub p{font-size:clamp(18px,1.7vw,22px);line-height:1.5;max-width:28em;color:rgba(251,248,242,.86)}
+.hero-ctas{display:flex;gap:12px;flex-wrap:wrap}
+.cena{position:relative;margin-top:-10px}
+.cena>svg{width:100%;height:auto;min-height:300px}
+.pedido{position:absolute;right:max(3%,calc((100vw - var(--wrap))/2 + 8px));top:16%;width:290px;background:var(--espuma);color:var(--tinta);border-radius:22px;padding:18px 18px 16px;box-shadow:0 30px 60px -20px rgba(10,40,52,.45),0 2px 0 rgba(0,0,0,.03);z-index:3}
+.pedido-topo{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.pedido-topo .ico{flex:none;width:36px;height:36px;border-radius:12px;background:var(--mare);display:grid;place-items:center;color:var(--espuma)}
+.pedido-topo .ico svg{width:20px;height:20px;max-width:none;flex:none}
+.pedido-topo strong{font-size:15px;display:block;line-height:1.25}
+.pedido-topo small{font-size:13px;color:var(--cinza)}
+.pedido-itens{font-size:14px;color:#3f3f4b;border-top:1px dashed var(--linha);padding-top:10px;margin-bottom:12px}
+.barra{height:6px;background:var(--areia);border-radius:6px;overflow:hidden}
+.barra i{display:block;height:100%;width:68%;background:var(--brasa);border-radius:6px;animation:barra 6s ease-in-out infinite}
+.pedido-rodape{display:flex;justify-content:space-between;font-size:13px;margin-top:9px;color:var(--cinza)}
+.pedido-rodape b{color:var(--tinta)}
+@keyframes barra{0%{width:8%}85%,100%{width:96%}}
+
+/* faixa de itens */
+.faixa{background:var(--areia);padding:clamp(56px,7vw,96px) 0;border-bottom:1px solid var(--linha)}
+.faixa p.rot{font-size:15px;font-weight:600;color:var(--mare);margin-bottom:22px}
+.faixa ul{list-style:none;display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;font-family:var(--serif);font-weight:600;font-size:clamp(30px,4.6vw,60px);line-height:1.15;letter-spacing:-.02em}
+.faixa li{display:flex;align-items:center;gap:18px}
+.faixa li:not(:last-child)::after{content:"";width:.24em;height:.24em;border-radius:50%;background:var(--sol);flex:none}
+.faixa li:nth-child(3n+2){color:var(--mare)}
+
+/* como funciona */
+.passos-cab{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;flex-wrap:wrap;margin-bottom:64px}
+.passos{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:28px;position:relative;counter-reset:p}
+.passos::before{content:"";position:absolute;top:27px;left:28px;right:28px;border-top:2px dashed var(--linha)}
+.passos li{position:relative;counter-increment:p}
+.passos li::before{content:counter(p);display:grid;place-items:center;width:56px;height:56px;border-radius:50%;background:var(--espuma);border:2px solid var(--tinta);font:700 22px/1 var(--serif);margin-bottom:26px;position:relative}
+.passos li:last-child::before{background:var(--brasa);border-color:var(--brasa);color:#fff}
+.passos h3{font-family:var(--serif);font-size:24px;font-weight:700;letter-spacing:-.01em;margin-bottom:8px;line-height:1.2}
+.passos p{color:#4a4a56;font-size:16px;max-width:22em}
+.passos--5{grid-template-columns:repeat(5,1fr)}
+
+/* app */
+.app{background:var(--espuma)}
+.app-grid{display:grid;grid-template-columns:1fr 1.05fr;gap:clamp(40px,7vw,110px);align-items:center}
+.palco{background:var(--areia);border-radius:40px;padding:56px 24px;display:grid;place-items:center;position:relative;overflow:hidden}
+.palco::before{content:"";position:absolute;width:420px;height:420px;border-radius:50%;background:var(--sol);opacity:.9;top:-170px;right:-150px}
+.beneficios{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:34px 36px;margin-top:44px}
+.beneficios li{display:grid;grid-template-columns:44px 1fr;gap:14px;align-items:start}
+.beneficios .ic{width:44px;height:44px;border-radius:14px;background:var(--areia);color:var(--mare);display:grid;place-items:center}
+.beneficios .ic svg{width:22px;height:22px}
+.beneficios h3{font-size:17px;font-weight:650;margin-bottom:3px;line-height:1.3}
+.beneficios p{font-size:15px;color:#555562;line-height:1.5}
+
+/* celular */
+.cel{width:300px;background:var(--tinta);border-radius:46px;padding:11px;box-shadow:0 50px 80px -30px rgba(22,22,32,.5);position:relative;z-index:1}
+.cel-tela{background:var(--espuma);border-radius:36px;overflow:hidden;height:600px;display:flex;flex-direction:column}
+.cel-cab{background:var(--mare);color:var(--espuma);padding:40px 18px 18px}
+.cel-cab small{font-size:11px;opacity:.75;display:flex;align-items:center;gap:5px}
+.cel-cab b{font-family:var(--serif);font-size:22px;display:block;margin:4px 0 14px;font-weight:700}
+.cel-busca{background:var(--espuma);color:#8a8a94;font-size:12.5px;border-radius:12px;padding:10px 12px;display:flex;gap:8px;align-items:center}
+.cel-corpo{padding:16px 16px 0;flex:1;min-height:0;overflow:hidden}
+.cel-oferta{background:var(--brasa);color:#fff;border-radius:16px;padding:14px;margin-bottom:16px;position:relative;overflow:hidden}
+.cel-oferta::after{content:"";position:absolute;right:-24px;bottom:-30px;width:96px;height:96px;border-radius:50%;background:rgba(255,255,255,.14)}
+.cel-oferta small{font-size:10.5px;opacity:.85}
+.cel-oferta b{display:block;font-family:var(--serif);font-size:17px;line-height:1.2;margin-top:3px}
+.cel-cats{display:flex;gap:7px;margin-bottom:16px}
+.cel-cats span{font-size:11px;font-weight:600;padding:7px 10px;border-radius:999px;background:var(--areia);white-space:nowrap}
+.cel-cats span:first-child{background:var(--tinta);color:var(--espuma)}
+.cel-h{font-size:12px;font-weight:700;margin-bottom:8px;display:flex;justify-content:space-between}
+.cel-h a{color:var(--mare);font-weight:600}
+.cel-vend{display:flex;gap:11px;align-items:center;padding:9px 0;border-bottom:1px solid var(--linha)}
+.cel-vend .av{width:42px;height:42px;border-radius:12px;flex:none;display:grid;place-items:center;color:#fff;font-family:var(--serif);font-weight:700;font-size:17px}
+.cel-vend b{font-size:13px;display:block;line-height:1.25}
+.cel-vend small{font-size:11px;color:var(--cinza)}
+.cel-vend em{margin-left:auto;font-style:normal;font-size:10px;font-weight:700;color:#1f7a4d;background:#e2f3e9;padding:3px 7px;border-radius:999px}
+.cel-nav{display:flex;justify-content:space-around;padding:12px 6px 18px;border-top:1px solid var(--linha);font-size:10px;color:var(--cinza)}
+.cel-nav span{display:flex;flex-direction:column;align-items:center;gap:3px}
+.cel-nav span:first-child{color:var(--mare);font-weight:700}
+.cel-nav i{width:18px;height:18px;border-radius:6px;background:currentColor;opacity:.25}
+.cel-nav span:first-child i{opacity:1}
+
+/* vendedores (bloco escuro) */
+.vend{background:var(--tinta);color:var(--espuma);position:relative;overflow:hidden}
+.vend .lead{color:rgba(251,248,242,.75)}
+.vend-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(40px,7vw,100px);align-items:center}
+.vend h2 em{font-style:normal;color:var(--sol)}
+.trocas{list-style:none;margin:40px 0 44px;border-top:1px solid rgba(251,248,242,.14)}
+.trocas li{display:grid;grid-template-columns:1fr 1fr;gap:20px;padding:16px 0;border-bottom:1px solid rgba(251,248,242,.14);font-size:16px}
+.trocas s{color:rgba(251,248,242,.62);text-decoration-color:rgba(225,90,53,.8);text-decoration-thickness:2px}
+.trocas span{color:var(--espuma)}
+.vend-ctas{display:flex;gap:12px;flex-wrap:wrap}
+.vend-ctas .btn--contorno{color:var(--espuma)}
+
+/* painel do vendedor */
+.painel{background:#20202c;border:1px solid rgba(251,248,242,.1);border-radius:28px;padding:22px;box-shadow:0 40px 80px -30px rgba(0,0,0,.6)}
+.painel-cab{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+.painel-cab b{font-family:var(--serif);font-size:20px;font-weight:700}
+.painel-cab small{display:block;font-size:12.5px;color:rgba(251,248,242,.55)}
+.online{font-size:12px;font-weight:700;color:#7fe0a6;display:flex;align-items:center;gap:7px;background:rgba(127,224,166,.1);padding:7px 11px;border-radius:999px}
+.online::before{content:"";width:8px;height:8px;border-radius:50%;background:#7fe0a6;box-shadow:0 0 0 4px rgba(127,224,166,.2)}
+.numeros{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px}
+.numeros div{background:rgba(251,248,242,.05);border-radius:16px;padding:14px}
+.numeros b{font-family:var(--serif);font-size:26px;font-weight:700;display:block;line-height:1.1}
+.numeros small{font-size:12px;color:rgba(251,248,242,.55)}
+.novo{background:var(--espuma);color:var(--tinta);border-radius:20px;padding:18px}
+.novo-cab{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;font-size:13px}
+.novo-cab b{color:var(--brasa);font-size:13px}
+.novo ul{list-style:none;font-size:14.5px;border-bottom:1px dashed var(--linha);padding-bottom:10px;margin-bottom:10px}
+.novo ul li{display:flex;justify-content:space-between;padding:3px 0}
+.novo .local{font-size:13px;color:var(--cinza);margin-bottom:14px;display:flex;gap:6px;align-items:center}
+.novo .acoes{display:grid;grid-template-columns:1fr 2fr;gap:8px}
+.novo .acoes span{text-align:center;font-weight:700;font-size:14px;padding:12px;border-radius:12px;background:var(--areia)}
+.novo .acoes span+span{background:var(--brasa);color:#fff}
+
+/* praias */
+.praias{background:var(--mare);color:var(--espuma);position:relative;overflow:hidden}
+.praias-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:60px;align-items:center;position:relative;z-index:1}
+.praias .lead{color:rgba(251,248,242,.82)}
+.praias .btn--contorno{color:var(--espuma)}
+.litoral{width:100%;max-width:520px;justify-self:end}
+.ondas{position:absolute;inset:0;opacity:.12;pointer-events:none}
+
+/* FAQ */
+.faq-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(40px,6vw,90px);align-items:start}
+.faq details{border-bottom:1px solid var(--linha)}
+.faq details:first-child{border-top:1px solid var(--linha)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:24px 0;font-family:var(--serif);font-size:clamp(19px,1.7vw,23px);font-weight:600;letter-spacing:-.01em}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"";flex:none;width:30px;height:30px;border-radius:50%;background:var(--areia) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23161620' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M12 6v12M6 12h12'/%3E%3C/svg%3E") center/14px no-repeat;transition:transform .25s}
+.faq details[open] summary::after{transform:rotate(45deg);background-color:var(--sol)}
+.faq details p{padding:0 50px 26px 0;color:#454551;max-width:40em}
+.pendente{background:#fff3cf;border:1px dashed #d9a21b;border-radius:6px;padding:1px 6px;font-size:.92em}
+
+/* final */
+.final{background:var(--brasa);color:#fff;text-align:center;position:relative;overflow:hidden}
+.final .titulo{font-size:clamp(44px,7vw,96px);max-width:12ch;margin:0 auto 26px;font-weight:900;letter-spacing:-.04em}
+.final p{font-size:19px;opacity:.9;margin-bottom:36px}
+.final .sol-grande{position:absolute;width:520px;height:520px;border-radius:50%;background:var(--sol);left:50%;bottom:-420px;transform:translateX(-50%);opacity:.95}
+.final .wrap{position:relative;z-index:1}
+.final .btn--contorno{color:#fff}
+
+/* rodapé */
+.rodape{background:var(--tinta);color:rgba(251,248,242,.7);padding:72px 0 36px;font-size:15px}
+.rodape-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:40px;margin-bottom:56px}
+.rodape h4{color:var(--espuma);font-size:14px;font-weight:600;margin-bottom:14px}
+.rodape ul{list-style:none;display:grid;gap:9px}
+.rodape a:hover{color:var(--espuma)}
+.rodape-slogan{font-family:var(--serif);font-size:22px;color:var(--espuma);margin:18px 0 6px;line-height:1.3}
+.rodape-base{border-top:1px solid rgba(251,248,242,.12);padding-top:26px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:13px}
+
+/* vendedores: hero */
+.vhero{background:var(--tinta);color:var(--espuma);padding:clamp(64px,9vw,120px) 0 clamp(70px,9vw,120px);overflow:hidden;position:relative}
+.vhero-grid{display:grid;grid-template-columns:1.15fr 1fr;gap:clamp(40px,6vw,90px);align-items:center}
+.vhero h1{font-family:var(--serif);font-weight:900;font-size:clamp(46px,7vw,98px);line-height:.94;letter-spacing:-.04em;font-variation-settings:"SOFT" 100,"WONK" 1}
+.vhero h1 span{color:var(--sol)}
+.vhero p.lead{color:rgba(251,248,242,.78);margin:28px 0 36px}
+.vhero .btn--contorno{color:var(--espuma)}
+.selos{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:30px;font-size:14px;color:rgba(251,248,242,.7)}
+.selos span{display:flex;gap:8px;align-items:center}
+.selos svg{width:16px;height:16px;color:var(--sol)}
+
+.dores{background:var(--areia)}
+.dores-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:2px solid var(--tinta);margin-top:56px}
+.dores-grid div{padding:30px 30px 34px 0;border-bottom:1px solid var(--linha)}
+.dores-grid div:not(:nth-child(3n)){border-right:1px solid var(--linha);margin-right:0}
+.dores-grid div:not(:nth-child(3n+1)){padding-left:30px}
+.dores-grid h3{font-family:var(--serif);font-size:22px;font-weight:700;margin-bottom:8px;letter-spacing:-.01em;line-height:1.2}
+.dores-grid p{color:#4a4a56;font-size:16px}
+
+.quem{display:flex;flex-wrap:wrap;gap:12px;margin-top:36px}
+.quem span{font-family:var(--serif);font-size:clamp(20px,2vw,26px);font-weight:600;padding:12px 24px;border-radius:999px;border:1.5px solid var(--tinta)}
+.quem span:nth-child(4n+1){background:var(--sol);border-color:var(--sol)}
+
+/* responsivo */
+@media (max-width:1020px){
+  .topo nav{display:none}
+  .app-grid,.vend-grid,.praias-grid,.faq-grid,.vhero-grid{grid-template-columns:1fr}
+  .passos,.passos--5{grid-template-columns:1fr 1fr;row-gap:44px}
+  .passos::before{display:none}
+  .litoral{justify-self:start}
+  .rodape-grid{grid-template-columns:1fr 1fr}
+  .pedido{top:auto;bottom:6%;right:4%}
+  .dores-grid{grid-template-columns:1fr 1fr}
+  .dores-grid div{padding:26px 22px 28px 0!important;border-right:0!important}
+  .dores-grid div:nth-child(2n){padding-left:22px!important;border-left:1px solid var(--linha)}
+}
+@media (max-width:640px){
+  body{font-size:16px}
+  .wrap{padding-left:20px;padding-right:20px}
+  .topo .wrap{height:64px}
+  .topo-acoes .link-vend{display:none}
+  .hero-sub{margin-top:24px}
+  .hero-ctas .btn{flex:1}
+  .cena>svg{min-height:240px}
+  .pedido{position:relative;right:auto;top:auto;bottom:auto;width:auto;margin:-40px 20px 0}
+  .hero{padding-bottom:28px}
+  .passos,.passos--5{grid-template-columns:1fr}
+  .beneficios{grid-template-columns:1fr}
+  .trocas li{grid-template-columns:1fr;gap:4px}
+  .numeros b{font-size:21px}
+  .rodape-grid{grid-template-columns:1fr}
+  .dores-grid{grid-template-columns:1fr}
+  .dores-grid div,.dores-grid div:nth-child(2n){padding:24px 0!important;border-left:0!important}
+  .cel{transform:scale(.92)}
+  .faq details p{padding-right:0}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+
+/* ===== páginas internas ===== */
+.topo nav a[aria-current="page"]{color:var(--brasa)}
+.phero{background:var(--areia);padding:clamp(56px,8vw,112px) 0 clamp(48px,6vw,84px);border-bottom:1px solid var(--linha)}
+.phero h1{font-family:var(--serif);font-weight:900;font-size:clamp(44px,7.4vw,104px);line-height:.93;letter-spacing:-.04em;max-width:13ch;font-variation-settings:"SOFT" 100,"WONK" 1}
+.phero .lead{margin-top:22px}
+.phero--mare{background:linear-gradient(180deg,var(--mare-fundo),var(--mare));color:var(--espuma);border-bottom:0}
+.phero--mare .lead,.phero--mare .migalha{color:rgba(251,248,242,.8)}
+.phero--tinta{background:var(--tinta);color:var(--espuma);border-bottom:0}
+.phero--tinta .lead,.phero--tinta .migalha{color:rgba(251,248,242,.72)}
+.migalha{font-size:14px;color:var(--cinza);margin-bottom:26px;display:flex;gap:8px}
+.migalha a{text-decoration:underline;text-underline-offset:3px}
+.meta-doc{margin-top:18px;font-size:14px;color:var(--cinza)}
+
+/* jurídico */
+.legal-grid{display:grid;grid-template-columns:240px 1fr;gap:clamp(40px,6vw,96px);align-items:start}
+.indice{position:sticky;top:104px;font-size:14px}
+.indice b{display:block;font-size:13px;color:var(--cinza);font-weight:600;margin-bottom:12px}
+.indice ol{list-style:none;display:grid;gap:9px;border-left:2px solid var(--linha);padding-left:16px}
+.indice a{color:#4a4a56}
+.indice a:hover{color:var(--brasa)}
+.legal-texto{max-width:68ch}
+.legal-texto h2{font-family:var(--serif);font-size:clamp(22px,2vw,27px);font-weight:700;letter-spacing:-.01em;line-height:1.2;margin:52px 0 14px;scroll-margin-top:100px}
+.legal-texto h2:first-child{margin-top:0}
+.legal-texto h3{font-size:16.5px;font-weight:650;margin:22px 0 4px}
+.legal-texto p,.legal-texto li{color:#3a3a46;line-height:1.7}
+.legal-texto p+p{margin-top:12px}
+.legal-texto ul{margin:8px 0 0 20px;display:grid;gap:6px}
+.legal-texto a{color:var(--brasa);text-decoration:underline;text-underline-offset:3px}
+.caixa-contato{margin-top:56px;background:var(--areia);border-radius:24px;padding:30px;display:flex;flex-wrap:wrap;gap:18px 28px;align-items:center;justify-content:space-between}
+.caixa-contato p{max-width:32em;color:#3a3a46}
+.caixa-contato b{font-family:var(--serif);font-size:22px;display:block;color:var(--tinta);margin-bottom:4px}
+
+/* ajuda */
+.cats{display:flex;flex-wrap:wrap;gap:10px;margin-top:34px}
+.cats a{font-weight:600;font-size:15px;padding:11px 18px;border-radius:999px;background:var(--espuma);border:1.5px solid var(--linha)}
+.cats a:hover{border-color:var(--tinta)}
+.ajuda-grid{display:grid;grid-template-columns:1fr 330px;gap:clamp(40px,6vw,90px);align-items:start}
+.grupo+.grupo{margin-top:72px}
+.grupo h2{scroll-margin-top:100px;margin-bottom:22px}
+.lateral{position:sticky;top:104px;background:var(--tinta);color:var(--espuma);border-radius:28px;padding:30px}
+.lateral b{font-family:var(--serif);font-size:26px;line-height:1.15;display:block;margin-bottom:10px}
+.lateral p{color:rgba(251,248,242,.72);font-size:15px;margin-bottom:22px}
+.lateral .btn{width:100%}
+.lateral small{display:block;margin-top:16px;font-size:14px;color:rgba(251,248,242,.6)}
+.lateral small a{color:var(--espuma);text-decoration:underline}
+
+/* praias */
+.ativas{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:40px}
+.praia-ativa{background:var(--espuma);color:var(--tinta);border-radius:30px;padding:34px;min-height:280px;display:flex;flex-direction:column;justify-content:space-between;gap:30px;position:relative;overflow:hidden}
+.praia-ativa::after{content:"";position:absolute;width:220px;height:220px;border-radius:50%;background:var(--sol);right:-70px;top:-80px}
+.praia-ativa h2{font-family:var(--serif);font-size:clamp(34px,4vw,52px);font-weight:800;letter-spacing:-.03em;line-height:1;position:relative;z-index:1}
+.praia-ativa small{font-size:15px;color:var(--cinza);display:block;margin-top:8px}
+.status-ok{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:#1f7a4d;background:#e2f3e9;padding:7px 12px;border-radius:999px;align-self:flex-start;position:relative;z-index:1}
+.status-ok::before{content:"";width:8px;height:8px;border-radius:50%;background:#1f7a4d}
+.praia-ativa .rodape-card{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
+.legenda{display:flex;flex-wrap:wrap;gap:12px 26px;font-size:14px;color:var(--cinza);margin-top:18px}
+.legenda span{display:flex;align-items:center;gap:8px}
+.ponto{width:10px;height:10px;border-radius:50%;flex:none}
+.ponto--ativacao{background:var(--sol)}
+.ponto--breve{background:transparent;border:2px solid #b9ae98}
+.regiao{padding:44px 0;border-top:1px solid var(--linha)}
+.regiao:first-of-type{border-top:2px solid var(--tinta)}
+.regiao-cab{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin-bottom:20px}
+.regiao-cab h3{font-family:var(--serif);font-size:clamp(24px,2.4vw,32px);font-weight:700;letter-spacing:-.015em}
+.regiao-cab span{font-size:14px;color:var(--cinza)}
+.regiao ul{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:0 36px}
+.regiao li{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px dashed var(--linha)}
+.regiao li b{font-weight:600;font-size:16px}
+.regiao li small{display:block;font-size:13px;color:var(--cinza)}
+.regiao li em{margin-left:auto;font-style:normal;font-size:12.5px;color:var(--cinza);white-space:nowrap}
+
+/* como funciona */
+.formas{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:48px}
+.forma{border-radius:30px;padding:36px}
+.forma--gps{background:var(--mare);color:var(--espuma)}
+.forma--ref{background:var(--areia)}
+.forma h3{font-family:var(--serif);font-size:28px;font-weight:700;letter-spacing:-.015em;margin-bottom:10px;line-height:1.15}
+.forma p{opacity:.85;max-width:30em}
+.campo{margin-top:26px;background:var(--espuma);color:var(--tinta);border-radius:16px;padding:16px 18px;display:flex;align-items:center;gap:12px;font-size:16px;box-shadow:0 1px 0 var(--linha)}
+.campo svg{width:18px;height:18px;color:var(--brasa);flex:none}
+.campo .cursor{width:2px;height:20px;background:var(--brasa);margin-left:-8px;animation:pisca 1s steps(1) infinite}
+@keyframes pisca{50%{opacity:0}}
+.pagtos{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
+.pagtos span{font-family:var(--serif);font-size:clamp(22px,2.4vw,30px);font-weight:600;padding:14px 26px;border-radius:999px;background:var(--espuma);border:1.5px solid var(--tinta)}
+.status-linha{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);margin-top:48px;border-top:3px solid var(--linha);counter-reset:s}
+.status-linha li{padding-top:22px;position:relative}
+.status-linha li::before{content:"";position:absolute;top:-10px;left:0;width:17px;height:17px;border-radius:50%;background:var(--espuma);border:3px solid var(--tinta)}
+.status-linha li:last-child::before{background:var(--brasa);border-color:var(--brasa)}
+.status-linha b{display:block;font-family:var(--serif);font-size:22px;font-weight:700;margin-bottom:4px}
+.status-linha p{font-size:15px;color:#4a4a56;max-width:16em}
+.ponte{display:flex;justify-content:space-between;align-items:center;gap:24px 40px;flex-wrap:wrap}
+
+/* grade 2 colunas (sobre/segurança) */
+.grade{display:grid;grid-template-columns:repeat(3,1fr);border-top:2px solid var(--tinta);margin-top:52px}
+.grade--2{grid-template-columns:1fr 1fr}
+.grade--clara>div .ic{background:var(--espuma)}
+.grade>div{padding:32px 32px 36px 0;border-bottom:1px solid var(--linha)}
+.grade>div .ic{width:44px;height:44px;border-radius:14px;background:var(--areia);color:var(--mare);display:grid;place-items:center;margin-bottom:18px}
+.grade>div .ic svg{width:22px;height:22px}
+.grade h3{font-family:var(--serif);font-size:23px;font-weight:700;letter-spacing:-.01em;line-height:1.2;margin-bottom:8px}
+.grade p{color:#4a4a56;font-size:16px;max-width:30em}
+.grade--3>div:not(:nth-child(3n+1)){padding-left:32px;border-left:1px solid var(--linha)}
+.grade--2>div:nth-child(2n){padding-left:32px;border-left:1px solid var(--linha)}
+.resolve{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:40px}
+.resolve li{font-family:var(--serif);font-size:clamp(20px,2vw,25px);font-weight:600;line-height:1.25;padding:22px 24px;border-radius:22px;background:var(--mare);color:var(--espuma)}
+.resolve li:nth-child(3n+2){background:var(--sol);color:var(--tinta)}
+.resolve li:nth-child(3n){background:var(--brasa);color:#fff}
+.visao{font-family:var(--serif);font-weight:700;font-size:clamp(30px,4.4vw,58px);line-height:1.08;letter-spacing:-.025em;max-width:20ch}
+.duas-col{display:grid;grid-template-columns:1fr 1fr;gap:clamp(40px,6vw,90px);align-items:start}
+
+@media (max-width:1020px){
+  .legal-grid,.ajuda-grid,.duas-col{grid-template-columns:1fr}
+  .indice,.lateral{position:static}
+  .indice ol{grid-template-columns:1fr 1fr}
+  .regiao ul{grid-template-columns:1fr 1fr}
+  .resolve{grid-template-columns:1fr 1fr}
+  .grade--3{grid-template-columns:1fr 1fr}
+  .grade--3>div{padding:28px 24px 30px 0!important;border-left:0!important}
+  .grade--3>div:nth-child(2n){padding-left:24px!important;border-left:1px solid var(--linha)!important}
+}
+@media (max-width:640px){
+  .ativas,.formas,.grade--2,.grade--3,.resolve,.regiao ul{grid-template-columns:1fr}
+  .grade>div,.grade>div:nth-child(2n){padding:26px 0!important;border-left:0!important}
+  .status-linha{grid-template-columns:1fr 1fr;row-gap:30px}
+  .indice ol{grid-template-columns:1fr}
+  .praia-ativa{padding:26px;min-height:220px}
+  .forma{padding:28px}
+}
+
+/* menu mobile */
+.menu-btn{display:none;align-items:center;gap:8px;background:none;border:1.5px solid var(--linha);border-radius:999px;padding:9px 14px;font:600 15px/1 var(--sans);color:var(--tinta);cursor:pointer}
+.menu-btn svg{width:18px;height:18px}
+@media (max-width:1020px){
+  .menu-btn{display:inline-flex}
+  .topo .wrap{position:relative}
+  .topo.aberto nav{display:flex;flex-direction:column;gap:0;position:absolute;top:100%;left:0;right:0;background:var(--espuma);border-bottom:1px solid var(--linha);padding:6px 28px 20px;box-shadow:0 20px 30px -20px rgba(22,22,32,.25)}
+  .topo.aberto nav a{padding:15px 0;border-bottom:1px solid var(--linha);font-size:18px}
+  .praia-ativa::after{width:150px;height:150px;right:-60px;top:-60px}
+}
+@media (max-width:640px){.topo-acoes{gap:10px}.topo.aberto nav{padding:6px 20px 20px}}
+
+/* ===== LP vendedores (anúncios) ===== */
+.topo--lp .wrap{height:68px}
+.lp-hero{background:var(--tinta);color:var(--espuma);padding:clamp(48px,7vw,96px) 0 clamp(60px,8vw,110px);overflow:hidden}
+.lp-hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(36px,6vw,90px);align-items:center}
+.lp-hero h1{font-family:var(--serif);font-weight:900;font-size:clamp(42px,6.2vw,86px);line-height:.95;letter-spacing:-.04em;font-variation-settings:"SOFT" 100,"WONK" 1}
+.lp-hero h1 span{color:var(--sol)}
+.lp-hero .lead{color:rgba(251,248,242,.78);margin:24px 0 32px}
+.lp-hero .btn--contorno{color:var(--espuma)}
+.lp-praias{display:inline-flex;align-items:center;gap:10px;font-size:14px;font-weight:600;color:var(--tinta);background:var(--sol);padding:8px 14px;border-radius:999px;margin-bottom:26px}
+.lp-praias::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--tinta)}
+.alcance-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(36px,6vw,90px);align-items:center}
+.alcance svg{width:100%;height:auto;border-radius:32px}
+.frase{font-family:var(--serif);font-weight:800;font-size:clamp(30px,3.8vw,50px);line-height:1.06;letter-spacing:-.025em}
+.frase em{font-style:normal;color:var(--brasa)}
+.checks{list-style:none;display:grid;gap:14px;margin-top:30px}
+.checks li{display:grid;grid-template-columns:28px 1fr;gap:12px;font-size:17px;line-height:1.5}
+.checks li::before{content:"";width:24px;height:24px;border-radius:50%;margin-top:1px;background:var(--brasa) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 12 4 4 8-8'/%3E%3C/svg%3E") center/14px no-repeat}
+.precisa{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:44px}
+.precisa div{background:var(--espuma);border-radius:24px;padding:26px}
+.precisa b{font-family:var(--serif);font-size:22px;font-weight:700;display:block;margin-bottom:6px;line-height:1.2}
+.precisa p{font-size:15px;color:#4a4a56}
+.primeiro{background:var(--sol);color:var(--tinta)}
+.primeiro .frase em{color:var(--tinta);text-decoration:underline;text-decoration-thickness:4px;text-underline-offset:6px;text-decoration-color:var(--brasa)}
+.barra-fixa{display:none}
+@media (max-width:1020px){
+  .lp-hero-grid,.alcance-grid{grid-template-columns:1fr}
+  .precisa{grid-template-columns:1fr 1fr}
+}
+@media (max-width:640px){
+  .precisa{grid-template-columns:1fr}
+  .barra-fixa{display:flex;gap:10px;position:fixed;left:0;right:0;bottom:0;z-index:60;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:rgba(22,22,32,.96);backdrop-filter:blur(8px)}
+  .barra-fixa .btn{flex:1;padding:15px 12px;font-size:15px}
+  .barra-fixa .btn--wa{flex:0 0 auto;background:#1f7a4d;color:#fff;padding:15px 18px}
+  body.tem-barra{padding-bottom:84px}
+  .topo--lp .topo-acoes .btn,.tem-barra .topo-acoes .btn{display:none}
+  .menu-btn svg{flex:none}
+}
+</style>
+</head>
+<body class="tem-barra">
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PD7L2W6Z" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<header class="topo">
+  <div class="wrap">
+    <a href="index.html" class="marca" aria-label="Chapa, página inicial"><svg viewBox="0 0 200 200" fill="none" aria-hidden="true"><path d="M 158 60 A 60 60 0 1 0 158 140" stroke="currentColor" stroke-width="30" stroke-linecap="round"/><circle cx="128" cy="100" r="13" fill="#E15A35"/></svg><b>chapa<i>.</i></b></a>
+    <nav id="menu-principal" aria-label="Principal">
+      <a href="como-funciona.html">Como funciona</a>
+      <a href="praias.html">Praias</a>
+      <a href="vendedores.html" aria-current="page">Para vendedores</a>
+      <a href="faq.html">Ajuda</a>
+    </nav>
+    <div class="topo-acoes">
+      <a href="https://app.chapa.delivery/vendors-login" class="link-vend" data-evento="login_vendedor">Já sou vendedor</a>
+      <a href="https://app.chapa.delivery/vendors-login" class="btn btn--brasa btn--peq" data-evento="cadastro_vendedor">Quero vender</a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu-principal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Menu</button>
+    </div>
+  </div>
+  <script>(function(){var h=document.currentScript.parentNode,b=h.querySelector('.menu-btn');b.addEventListener('click',function(){var o=h.classList.toggle('aberto');b.setAttribute('aria-expanded',o);});})();</script>
+</header>
+<main>
+
+<section class="lp-hero" aria-labelledby="h-v">
+  <div class="wrap lp-hero-grid">
+    <div>
+      <span class="lp-praias">Funcionando em todas as praias do Brasil</span>
+      <h1 id="h-v">vende na praia? <span>receba pedidos pelo celular.</span></h1>
+      <p class="lead">Não importa o que você vende. O Chapa mostra seus produtos pra quem está na areia. O cliente pede, paga pelo app e você só leva até ele.</p>
+      <div class="vend-ctas"><a href="https://app.chapa.delivery/vendors-login" class="btn btn--sol" data-evento="cadastro_vendedor">Quero vender pelo Chapa</a></div>
+      <div class="selos"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="m5 12 5 5 9-10"/></svg>Cadastro pelo celular</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="m5 12 5 5 9-10"/></svg>O pedido chega pago</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="m5 12 5 5 9-10"/></svg>Não precisa de maquininha</span></div>
+    </div>
+    <div class="painel" aria-hidden="true">
+      <div class="painel-cab"><div><b>Barraca do Zé</b><small>Praia de Juquehy</small></div><span class="online">online</span></div>
+      <div class="numeros"><div><b>12</b><small>pedidos hoje</small></div><div><b>R$ 284</b><small>vendido</small></div><div><b>4,9</b><small>avaliação</small></div></div>
+      <div class="novo">
+        <div class="novo-cab"><span>Novo pedido</span><b>agora</b></div>
+        <ul><li><span>2× Água de coco</span><span>R$ 20,00</span></li><li><span>1× Caipirinha de limão</span><span>R$ 18,00</span></li></ul>
+        <div class="local"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z"/></svg>Posto 4, guarda-sol laranja</div>
+        <div class="acoes"><span>Recusar</span><span>Aceitar pedido</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="faixa" aria-labelledby="h-quem">
+  <div class="wrap">
+    <p class="rot" id="h-quem">Se você vende na praia, pode ser chapa</p>
+    <ul><li>água de coco</li><li>caipirinha</li><li>raspadinha</li><li>sorvete</li><li>açaí</li><li>milho</li><li>pastel</li><li>cerveja</li><li>queijo coalho</li><li>picolé</li><li>cadeira e guarda-sol</li><li>artesanato</li></ul>
+    <p class="lead" style="margin-top:26px">Com barraca, quiosque, carrinho ou isopor. Parado num ponto ou andando pela areia.</p>
+  </div>
+</section>
+
+<section class="secao" aria-labelledby="h-alc">
+  <div class="wrap alcance-grid">
+    <div>
+      <h2 class="frase" id="h-alc">O problema não é falta de cliente na praia. <em>É que ele não vê você.</em></h2>
+      <p class="lead" style="margin-top:20px">Hoje você só vende pra quem passa perto ou escuta você chamar. O resto da praia compra de outro vendedor, ou fica sem comprar.</p>
+      <ul class="checks">
+        <li>Quem está perto vê o que você vende, mesmo de longe.</li>
+        <li>O pedido chega escrito: o que é, quanto custa e onde entregar.</li>
+        <li>O cliente já pagou antes de você sair.</li>
+      </ul>
+    </div>
+    <div class="alcance"><svg viewBox="0 0 640 520" role="img" aria-label="Vista de cima da praia: o alcance do balcão é pequeno, o alcance do Chapa cobre os guarda-sóis ao redor, e vários deles fazem pedidos">
+  <defs><symbol id="g" viewBox="-50 -50 100 100"><circle r="44" fill="#fbf8f2"/><circle r="22" fill="none" stroke="currentColor" stroke-width="44" stroke-dasharray="17.28 17.28"/><circle r="44" fill="none" stroke="rgba(22,22,32,.12)" stroke-width="2"/><circle r="5" fill="#161620" opacity=".5"/></symbol></defs>
+  <rect width="640" height="520" fill="#f4ede0"/>
+  <path d="M0 0H640V58C520 76 420 40 300 60S90 80 0 56Z" fill="#0e5e78"/>
+  <path d="M0 56C90 80 180 40 300 60S520 76 640 58" fill="none" stroke="#fbf8f2" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="320" cy="300" r="215" fill="#e15a35" fill-opacity=".08" stroke="#e15a35" stroke-width="3"/>
+  <ellipse cx="205" cy="187" rx="30" ry="27" fill="#161620" opacity=".1"/><ellipse cx="435" cy="177" rx="30" ry="27" fill="#161620" opacity=".1"/><ellipse cx="165" cy="337" rx="30" ry="27" fill="#161620" opacity=".1"/><ellipse cx="485" cy="307" rx="30" ry="27" fill="#161620" opacity=".1"/><ellipse cx="245" cy="447" rx="30" ry="27" fill="#161620" opacity=".1"/><ellipse cx="425" cy="447" rx="30" ry="27" fill="#161620" opacity=".1"/><ellipse cx="335" cy="197" rx="30" ry="27" fill="#161620" opacity=".1"/><ellipse cx="570" cy="212" rx="30" ry="27" fill="#161620" opacity=".1"/><ellipse cx="75" cy="437" rx="30" ry="27" fill="#161620" opacity=".1"/><ellipse cx="605" cy="477" rx="30" ry="27" fill="#161620" opacity=".1"/><ellipse cx="90" cy="157" rx="30" ry="27" fill="#161620" opacity=".1"/><ellipse cx="565" cy="387" rx="30" ry="27" fill="#161620" opacity=".1"/>
+  <use href="#g" x="170.0" y="150.0" width="60" height="60" style="color:#f2b23c"/><use href="#g" x="400.0" y="140.0" width="60" height="60" style="color:#0e5e78"/><use href="#g" x="130.0" y="300.0" width="60" height="60" style="color:#e15a35"/><use href="#g" x="450.0" y="270.0" width="60" height="60" style="color:#f2b23c"/><use href="#g" x="210.0" y="410.0" width="60" height="60" style="color:#0e5e78"/><use href="#g" x="390.0" y="410.0" width="60" height="60" style="color:#e15a35"/><use href="#g" x="300.0" y="160.0" width="60" height="60" style="color:#e15a35"/><use href="#g" x="535.0" y="175.0" width="60" height="60" style="color:#0e5e78"/><use href="#g" x="40.0" y="400.0" width="60" height="60" style="color:#f2b23c"/><use href="#g" x="570.0" y="440.0" width="60" height="60" style="color:#e15a35"/><use href="#g" x="55.0" y="120.0" width="60" height="60" style="color:#0e5e78"/><use href="#g" x="530.0" y="350.0" width="60" height="60" style="color:#f2b23c"/>
+  <circle cx="320" cy="300" r="62" fill="none" stroke="#161620" stroke-width="2.5" stroke-dasharray="6 7"/>
+  <rect x="285" y="276" width="70" height="50" rx="8" fill="#fbf8f2"/>
+  <g fill="#e15a35"><rect x="293" y="276" width="10" height="50"/><rect x="313" y="276" width="10" height="50"/><rect x="333" y="276" width="10" height="50"/></g>
+  <rect x="285" y="276" width="70" height="50" rx="8" fill="none" stroke="rgba(22,22,32,.2)" stroke-width="2"/>
+  <g transform="translate(222 156)"><circle r="11" fill="#e15a35" stroke="#fbf8f2" stroke-width="3"/><path d="M-4 0l3 3 5-6" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="translate(502 276)"><circle r="11" fill="#e15a35" stroke="#fbf8f2" stroke-width="3"/><path d="M-4 0l3 3 5-6" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="translate(442 416)"><circle r="11" fill="#e15a35" stroke="#fbf8f2" stroke-width="3"/><path d="M-4 0l3 3 5-6" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="translate(182 306)"><circle r="11" fill="#e15a35" stroke="#fbf8f2" stroke-width="3"/><path d="M-4 0l3 3 5-6" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="translate(452 146)"><circle r="11" fill="#e15a35" stroke="#fbf8f2" stroke-width="3"/><path d="M-4 0l3 3 5-6" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></g>
+  <g font-family="Inter,sans-serif" font-weight="600" font-size="14" text-anchor="middle">
+    <rect x="208" y="372" width="224" height="30" rx="15" fill="#161620"/><text x="320" y="392" fill="#fbf8f2">até onde sua voz alcança</text>
+    <rect x="170" y="98" width="300" height="30" rx="15" fill="#e15a35"/><text x="320" y="118" fill="#fff">até onde o Chapa leva seu cardápio</text>
+  </g>
+</svg></div>
+  </div>
+</section>
+
+<section class="secao dores" aria-labelledby="h-dores">
+  <div class="wrap">
+    <h2 class="titulo-m" id="h-dores">vender na praia é corrido. o Chapa organiza.</h2>
+    <div class="dores-grid">
+      <div><h3>Cliente que não te vê</h3><p>Seus produtos aparecem pra quem está perto, mesmo longe de você.</p></div>
+      <div><h3>Pedido no grito</h3><p>Cada pedido chega escrito, com o que é e onde entregar.</p></div>
+      <div><h3>Cobrar na areia</h3><p>O cliente paga pelo app antes. Você só entrega.</p></div>
+      <div><h3>Fila na hora do pico</h3><p>Quem pede pelo celular não fica parado na sua frente.</p></div>
+      <div><h3>Não saber quanto vendeu</h3><p>Pedidos e vendas do dia ficam salvos no seu painel.</p></div>
+      <div><h3>Acabou o produto</h3><p>Acabou o gelo? Você tira do cardápio na hora, pelo celular.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="secao" aria-labelledby="h-como">
+  <div class="wrap">
+    <div class="passos-cab">
+      <h2 class="titulo-m" id="h-como">como funciona, passo a passo</h2>
+      <a href="https://app.chapa.delivery/vendors-login" class="btn btn--brasa" data-evento="cadastro_vendedor">Começar meu cadastro</a>
+    </div>
+    <ol class="passos">
+      <li><h3>Faça seu cadastro</h3><p>Pelo celular, com Google, Apple, e-mail ou número de telefone.</p></li>
+      <li><h3>Coloque seus produtos</h3><p>O que você vende, com foto e preço. Dá pra mudar quando quiser.</p></li>
+      <li><h3>Ligue o modo online</h3><p>Chegou na praia, liga. Quem está perto já vê você.</p></li>
+      <li><h3>Aceite e entregue</h3><p>O pedido chega pago e com o lugar certo. É só levar.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="secao" style="background:var(--areia)" aria-labelledby="h-pag">
+  <div class="wrap duas-col">
+    <div>
+      <h2 class="titulo-m" id="h-pag">o pedido já chega pago.</h2>
+      <p class="lead" style="margin-top:14px">O cliente paga pelo app antes de você sair. Você não precisa de maquininha nem de cobrar ninguém na areia. As regras de repasse ficam no seu painel.</p>
+    </div>
+    <div class="pagtos" aria-label="Formas de pagamento aceitas"><span>Cartão</span><span>Apple Pay</span><span>Google Pay</span><span>Pix</span></div>
+  </div>
+</section>
+
+<section class="secao app" aria-labelledby="h-vant">
+  <div class="wrap app-grid">
+    <div class="palco">
+      <div class="cel" aria-hidden="true">
+        <div class="cel-tela">
+          <div class="cel-cab"><small>Seu painel</small><b>Barraca do Zé</b><div class="cel-busca" style="justify-content:space-between;color:var(--tinta)"><span>Você está online</span><span style="width:34px;height:20px;border-radius:999px;background:#1f7a4d;position:relative"><span style="position:absolute;right:2px;top:2px;width:16px;height:16px;border-radius:50%;background:#fff"></span></span></div></div>
+          <div class="cel-corpo">
+            <div class="cel-h">Seus produtos <a>Editar</a></div>
+            <div class="cel-vend"><span class="av" style="background:#0e5e78">C</span><div><b>Água de coco</b><small>R$ 10,00</small></div><em>disponível</em></div>
+            <div class="cel-vend"><span class="av" style="background:#e15a35">C</span><div><b>Caipirinha de limão</b><small>R$ 18,00</small></div><em>disponível</em></div>
+            <div class="cel-vend"><span class="av" style="background:#f2b23c;color:#161620">R</span><div><b>Raspadinha</b><small>R$ 8,00</small></div><em>disponível</em></div>
+            <div class="cel-vend"><span class="av" style="background:#161620">G</span><div><b>Saco de gelo 5 kg</b><small>R$ 15,00</small></div><em style="color:#8a5a00;background:#fff1cc">acabou</em></div>
+          </div>
+          <div class="cel-nav"><span><i></i>Pedidos</span><span><i></i>Produtos</span><span><i></i>Vendas</span><span><i></i>Perfil</span></div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <h2 class="titulo-m" id="h-vant">tudo no seu celular</h2>
+      <ul class="beneficios">
+        <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.5 3.4-5.5 6.5-5.5s5.7 2 6.5 5.5"/><circle cx="17" cy="9" r="2.5"/><path d="M17 14.5c2.4 0 4.1 1.6 4.6 4"/></svg></span><div><h3>Mais clientes na mesma praia</h3><p>Você vende pra quem está longe e nunca ia te achar.</p></div></li>
+        <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3Z"/><path d="m9 12 2 2 4-4"/></svg></span><div><h3>Pedidos organizados</h3><p>Novos, em preparo e entregues. Cada um no seu lugar.</p></div></li>
+        <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h3"/></svg></span><div><h3>Pagamento antes da entrega</h3><p>Cartão, Apple Pay, Google Pay ou Pix, pelo app.</p></div></li>
+        <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg></span><div><h3>Só o seu celular</h3><p>Sem maquininha, sem tablet, sem complicação.</p></div></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="secao" style="background:var(--areia)" aria-labelledby="h-precisa">
+  <div class="wrap">
+    <h2 class="titulo-m" id="h-precisa">o que você precisa pra começar</h2>
+    <div class="precisa">
+      <div><b>Um celular com internet</b><p>O mesmo que você já usa.</p></div>
+      <div><b>Seus produtos e preços</b><p>O que você vende e quanto custa.</p></div>
+      <div><b>Poucos minutos</b><p>O cadastro é todo pelo celular.</p></div>
+      <div><b>CNPJ? Não precisa no início</b><p>Para começar o cadastro, não é obrigatório.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="secao primeiro" aria-labelledby="h-prim">
+  <div class="wrap ponte">
+    <div style="max-width:40em">
+      <h2 class="frase" id="h-prim">Em praia nova, quem entra primeiro <em>é quem o cliente encontra.</em></h2>
+      <p class="lead" style="margin-top:18px;color:#3a3a46">O Chapa está chegando agora nas praias do Brasil. Com poucos vendedores cadastrados, cada pedido perto de você tem mais chance de ser seu.</p>
+    </div>
+    <a href="https://app.chapa.delivery/vendors-login" class="btn btn--tinta" data-evento="cadastro_vendedor">Quero vender pelo Chapa</a>
+  </div>
+</section>
+
+<section class="secao faq" id="duvidas" aria-labelledby="h-faq">
+  <div class="wrap faq-grid">
+    <div>
+      <h2 class="titulo-m" id="h-faq">dúvidas de quem vende</h2>
+      <p class="lead" style="margin-top:16px">Prefere falar com alguém? A gente ajuda no cadastro pelo WhatsApp.</p>
+      <div style="margin-top:24px"><a href="https://wa.me/551150281926?text=Quero%20cadastrar%20minha%20barraca%20no%20Chapa" class="btn btn--tinta" data-evento="whatsapp_vendedor">Falar no WhatsApp</a></div>
+    </div>
+    <div><details><summary>Eu vendo andando pela praia. Posso usar?</summary><p>Pode. O Chapa é para quem vende na praia, com ponto fixo ou não: barraca, quiosque, carrinho, isopor, caixa térmica. Se você vende pra quem está na areia, pode ser chapa.</p></details><details><summary>Preciso ter CNPJ?</summary><p>Não necessariamente para o cadastro inicial. As condições aparecem na página de cadastro.</p></details><details><summary>Preciso de maquininha?</summary><p>Não. O cliente paga pelo app antes de você sair, com cartão, Apple Pay, Google Pay ou Pix. Você só precisa do seu celular.</p></details><details><summary>Como recebo pelas vendas?</summary><p>Os repasses seguem as regras da plataforma de pagamento ligada ao Chapa. Os detalhes ficam no seu painel.</p></details><details><summary>Como o cliente me acha?</summary><p>Quando você liga o modo online, quem abre o Chapa perto de você vê o que você vende e a distância até você.</p></details><details><summary>E se eu não der conta de um pedido?</summary><p>Você recusa o pedido ou desliga o modo online. Liga de novo quando quiser.</p></details><details><summary>Em quais praias funciona?</summary><p>Em todas as praias do Brasil. Para os clientes da sua praia te encontrarem, basta você estar cadastrado e com o modo online ligado.</p></details><details><summary>Já tenho conta. Como entro?</summary><p>Entre no <a href="https://app.chapa.delivery/vendors-login" style="text-decoration:underline">painel do vendedor</a> com o mesmo Google, Apple, e-mail ou celular do cadastro.</p></details></div>
+  </div>
+</section>
+
+<section class="secao final" aria-labelledby="h-final">
+  <div class="sol-grande" aria-hidden="true"></div>
+  <div class="wrap">
+    <h2 class="titulo" id="h-final">bora vender pra praia inteira?</h2>
+    <p>Faça seu cadastro agora e ligue o modo online no próximo dia de praia.</p>
+    <div class="hero-ctas" style="justify-content:center">
+      <a href="https://app.chapa.delivery/vendors-login" data-evento="cadastro_vendedor" class="btn btn--tinta">Quero vender pelo Chapa</a>
+      <a href="https://wa.me/551150281926?text=Quero%20cadastrar%20minha%20barraca%20no%20Chapa" data-evento="whatsapp_vendedor" class="btn btn--contorno">Falar no WhatsApp</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="rodape">
+  <div class="wrap">
+    <div class="rodape-grid">
+      <div>
+        <a href="index.html" class="marca marca--clara" aria-label="Chapa, página inicial"><svg viewBox="0 0 200 200" fill="none" aria-hidden="true"><path d="M 158 60 A 60 60 0 1 0 158 140" stroke="currentColor" stroke-width="30" stroke-linecap="round"/><circle cx="128" cy="100" r="13" fill="#E15A35"/></svg><b>chapa<i>.</i></b></a>
+        <p class="rodape-slogan">pede na praia.<br>recebe na areia.</p>
+        <p>Uma solução HERA Technology.</p>
+      </div>
+      <div><h4>Para você</h4><ul><li><a href="https://app.chapa.delivery/">Pedir agora</a></li><li><a href="como-funciona.html">Como funciona</a></li><li><a href="praias.html">Praias</a></li><li><a href="faq.html">Ajuda</a></li></ul></div>
+      <div><h4>Para vendedores</h4><ul><li><a href="vendedores.html">Vender pelo Chapa</a></li><li><a href="https://app.chapa.delivery/vendors-login">Cadastrar barraca</a></li><li><a href="https://app.chapa.delivery/vendors-login">Entrar no painel</a></li><li><a href="https://wa.me/551150281926">Falar no WhatsApp</a></li></ul></div>
+      <div><h4>Chapa</h4><ul><li><a href="sobre.html">Sobre</a></li><li><a href="seguranca.html">Segurança</a></li><li><a href="termos.html">Termos de uso</a></li><li><a href="privacidade.html">Privacidade</a></li><li><a href="https://www.instagram.com/sejachapa/">Instagram</a></li></ul></div>
+    </div>
+    <div class="rodape-base"><span>© 2026 HERA Technology. Todos os direitos reservados.</span><span>Feito pra quem vive a praia.</span></div>
+  </div>
+</footer>
+<div class="barra-fixa"><a href="https://app.chapa.delivery/vendors-login" class="btn btn--sol" data-evento="cadastro_vendedor">Quero vender pelo Chapa</a></div><script>
+(function(){
+  var q=location.search;
+  document.querySelectorAll('a[data-evento]').forEach(function(a){
+    if(q && a.href.indexOf('app.chapa.delivery')>-1){a.href=a.href.split('?')[0]+q;}
+    a.addEventListener('click',function(){window.dataLayer=window.dataLayer||[];window.dataLayer.push({event:'clique_cta',cta:a.getAttribute('data-evento'),cta_texto:a.textContent.trim()});});
+  });
+})();
+</script>
+</body>
+</html>

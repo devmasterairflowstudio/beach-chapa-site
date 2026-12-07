@@ -1,36 +1,36 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# CHAPA — site institucional (chapa.delivery)
 
-## Getting Started
+Versão 2.0: site em HTML estático, publicado na Cloudflare (Worker só com arquivos estáticos).
 
-First, run the development server:
+## Estrutura
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+```
+site/
+  index.html          página inicial           → chapa.delivery/
+  como-funciona.html  como funciona            → /como-funciona
+  praias.html         praias atendidas         → /praias
+  vendedores.html     para vendedores          → /vendedores
+  faq.html            ajuda e dúvidas          → /faq
+  seguranca.html      segurança                → /seguranca
+  sobre.html          sobre                    → /sobre
+  termos.html         termos de uso            → /termos
+  privacidade.html    privacidade              → /privacidade
+  404.html            página não encontrada
+  robots.txt, sitemap.xml, favicon.svg, favicon-32.png, apple-touch-icon.png, icon.png
+wrangler.toml         configuração da Cloudflare
+.github/workflows/deploy.yml   publica a cada push na branch de deploy
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Cada página é autossuficiente (estilos no próprio arquivo, fontes do Google Fonts, Google Tag Manager GTM-PD7L2W6Z).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Publicar
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Todo push na branch `claude/wizardly-darwin-7aGau` (ou `main`) publica sozinho pelo GitHub Actions.
+Para editar uma página: altere o arquivo em `site/` e envie.
 
-## Learn More
+Teste local (opcional): `npx wrangler@4.96.0 dev` e abra http://localhost:8787
 
-To learn more about Next.js, take a look at the following resources:
+## Voltar para a versão anterior
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Código da v1 (Next.js): branch `claude/backup-site-v1-2026-12-07` (commit d30d16e).
+- Site no ar: Cloudflare → Workers & Pages → chapa-delivery → Deployments → Rollback.
