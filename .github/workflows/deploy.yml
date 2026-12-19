@@ -21,7 +21,7 @@ jobs:
 
       - name: Conferir arquivos do site
         run: |
-          for f in index como-funciona praias vendedores faq seguranca sobre termos privacidade 404; do
+          for f in index como-funciona praias vendedores faq seguranca sobre termos termos-vendedor privacidade 404; do
             test -s "site/$f.html" || { echo "Faltando site/$f.html"; exit 1; }
           done
 

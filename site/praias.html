@@ -17,13 +17,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,600..900,0..100,0..1&family=Inter:wght@400;500;600;650;700&display=swap" rel="stylesheet">
-<!-- Google Tag Manager -->
-<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-})(window,document,'script','dataLayer','GTM-PD7L2W6Z');</script>
-<!-- End Google Tag Manager -->
+<!-- Google Tag Manager: carrega só com consentimento (ver aviso de cookies) -->
+<script>(function(){var K='chapa_cookies';function load(){if(window.__chapaGtm)return;window.__chapaGtm=1;(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-PD7L2W6Z');}window.chapaCookies={key:K,load:load};try{if(localStorage.getItem(K)==='aceito')load();}catch(e){}})();</script>
 <style>:root{
   --mare:#0e5e78; --mare-fundo:#0a4a60; --brasa:#e15a35; --brasa-escura:#c94a28;
   --sol:#f2b23c; --areia:#f4ede0; --areia-molhada:#e8dcc4; --espuma:#fbf8f2;
@@ -428,11 +423,19 @@ a{color:inherit;text-decoration:none}
 }
 @media (max-width:640px){.topo-acoes{gap:10px}.topo.aberto nav{padding:6px 20px 20px}}
 </style>
+<style>
+.ck{position:fixed;left:16px;right:16px;bottom:16px;z-index:10000;max-width:620px;margin:0 auto;background:var(--tinta);color:var(--espuma);border-radius:20px;padding:20px 22px;box-shadow:0 20px 50px -20px rgba(0,0,0,.6);font-size:15px;line-height:1.5}
+.ck[hidden]{display:none}
+.ck p{margin:0 0 14px;color:rgba(251,248,242,.9)}
+.ck a{color:var(--sol);text-decoration:underline;text-underline-offset:3px}
+.ck-acoes{display:flex;flex-wrap:wrap;gap:10px}
+.ck-acoes button{flex:1 1 220px;min-height:46px;border-radius:999px;border:2px solid var(--sol);background:transparent;color:var(--espuma);font:600 15px/1.2 var(--sans);padding:10px 16px;cursor:pointer}
+.ck-acoes button:hover{background:rgba(242,178,60,.14)}
+.link-cookies{background:none;border:0;padding:0;font:inherit;color:inherit;cursor:pointer;text-align:left}
+.link-cookies:hover{text-decoration:underline}
+</style>
 </head>
 <body>
-<!-- Google Tag Manager (noscript) -->
-<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PD7L2W6Z" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
-<!-- End Google Tag Manager (noscript) -->
 <header class="topo">
   <div class="wrap">
     <a href="index.html" class="marca" aria-label="Chapa, página inicial"><svg viewBox="0 0 200 200" fill="none" aria-hidden="true"><path d="M 158 60 A 60 60 0 1 0 158 140" stroke="currentColor" stroke-width="30" stroke-linecap="round"/><circle cx="128" cy="100" r="13" fill="#E15A35"/></svg><b>chapa<i>.</i></b></a>
@@ -494,10 +497,10 @@ a{color:inherit;text-decoration:none}
         <p>Uma solução HERA Technology.</p>
       </div>
       <div><h4>Para você</h4><ul><li><a href="https://app.chapa.delivery/">Pedir agora</a></li><li><a href="como-funciona.html">Como funciona</a></li><li><a href="praias.html">Praias</a></li><li><a href="faq.html">Ajuda</a></li></ul></div>
-      <div><h4>Para vendedores</h4><ul><li><a href="vendedores.html">Vender pelo Chapa</a></li><li><a href="https://app.chapa.delivery/vendors-login">Cadastrar barraca</a></li><li><a href="https://app.chapa.delivery/vendors-login">Entrar no painel</a></li><li><a href="https://api.whatsapp.com/send/?phone=551151230447&text&type=phone_number&app_absent=0">Falar no WhatsApp</a></li></ul></div>
-      <div><h4>Chapa</h4><ul><li><a href="sobre.html">Sobre</a></li><li><a href="seguranca.html">Segurança</a></li><li><a href="termos.html">Termos de uso</a></li><li><a href="privacidade.html">Privacidade</a></li><li><a href="https://www.instagram.com/sejachapa/">Instagram</a></li></ul></div>
+      <div><h4>Para vendedores</h4><ul><li><a href="vendedores.html">Vender pelo Chapa</a></li><li><a href="https://app.chapa.delivery/vendors-login">Cadastrar barraca</a></li><li><a href="https://app.chapa.delivery/vendors-login">Entrar no painel</a></li><li><a href="termos-vendedor.html">Termo do vendedor</a></li><li><a href="https://api.whatsapp.com/send/?phone=551151230447&text&type=phone_number&app_absent=0">Falar no WhatsApp</a></li></ul></div>
+      <div><h4>Chapa</h4><ul><li><a href="sobre.html">Sobre</a></li><li><a href="seguranca.html">Segurança</a></li><li><a href="termos.html">Termos de uso</a></li><li><a href="privacidade.html">Privacidade</a></li><li><button type="button" class="link-cookies" data-abrir-cookies>Preferências de cookies</button></li><li><a href="https://www.instagram.com/sejachapa/">Instagram</a></li></ul></div>
     </div>
-    <div class="rodape-base"><span>© 2026 HERA Technology. Todos os direitos reservados.</span><span>Feito pra quem vive a praia.</span></div>
+    <div class="rodape-base"><span>© 2026 HERA TECHNOLOGY LTDA · CNPJ 67.098.341/0001-12 · R. Dr. Djalma Pinheiro Franco, 829, Vila Santa Catarina, São Paulo – SP, 04368-003</span><span>Feito pra quem vive a praia.</span></div>
   </div>
 </footer>
 <!-- WhatsApp Floating Button -->
@@ -521,5 +524,16 @@ a{color:inherit;text-decoration:none}
   <span class="wa-float__label"><span>FALE AGORA<br>por WhatsApp</span></span>
 </a>
 <!-- /WhatsApp Floating Button -->
+<!-- Aviso de cookies (LGPD / guia ANPD) -->
+<div class="ck" id="aviso-cookies" role="dialog" aria-live="polite" aria-label="Aviso de cookies" hidden>
+  <p>Usamos cookies necessários para o site funcionar e, se você permitir, cookies de medição para entender como o site é usado. <a href="/privacidade#cookies">Saiba mais</a>.</p>
+  <div class="ck-acoes"><button type="button" data-ck="aceito">Aceitar cookies de medição</button><button type="button" data-ck="recusado">Recusar cookies que não são necessários</button></div>
+</div>
+<script>(function(){var b=document.getElementById('aviso-cookies'),K=(window.chapaCookies||{}).key||'chapa_cookies';function get(){try{return localStorage.getItem(K)}catch(e){return null}}
+function limpa(){document.cookie.split(';').forEach(function(c){var n=c.split('=')[0].trim();if(/^_ga|^_gid|^_gcl/.test(n)){['',';domain=.chapa.delivery',';domain=chapa.delivery'].forEach(function(d){document.cookie=n+'=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/'+d;});}});}
+function set(v){var antes=get();try{localStorage.setItem(K,v)}catch(e){}b.hidden=true;if(v==='aceito'&&window.chapaCookies)window.chapaCookies.load();if(v==='recusado'){limpa();if(antes==='aceito')location.reload();}}
+b.addEventListener('click',function(e){var v=e.target.getAttribute('data-ck');if(v)set(v);});
+document.addEventListener('click',function(e){if(e.target.closest('[data-abrir-cookies]')){e.preventDefault();b.hidden=false;}});
+if(!get())b.hidden=false;})();</script>
 </body>
 </html>
